@@ -171,6 +171,16 @@ A multi-container Docker example demonstrating the sidecar pattern for observabi
 
 For detailed setup, installation, and run instructions, refer to the [Docker Sidecar Observability README](/docker-sidecar-example/README.md).
 
+### 15. [Go Library from Node.js](/go-node-ffi-example/README.md)
+
+A small interoperability sample demonstrating:
+
+- A Go function exported through cgo as a C-compatible shared library function.
+- A Node.js caller loading that library and invoking the function through Koffi.
+- Caller-owned buffer handling across the Go/JavaScript ABI boundary.
+
+For setup and run instructions, refer to the [Go Library from Node.js README](/go-node-ffi-example/README.md).
+
 ## Ports Reference
 
 1. `60001` : [V8 + Go Integration Example](/v8-go-integration-example/README.md)

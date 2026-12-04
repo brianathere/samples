@@ -1,0 +1,12 @@
+{
+  "name": "go-node-ffi-example",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p build && go build -buildmode=c-shared -o build/libhello.exe ./hello",
+    "start": "npm run build && node node/index.js"
+  },
+  "dependencies": {
+    "koffi": "^3.4.0"
+  }
+}

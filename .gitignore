@@ -48,6 +48,7 @@ __pycache__/
 # Compiled Go binaries (project-root level and named binaries)
 /server
 /grpc-go-example/server
+/go-node-ffi-example/build/
 
 # ── Rust / Cargo ─────────────────────────────────────────────
 target/
