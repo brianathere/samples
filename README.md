@@ -181,6 +181,16 @@ A small interoperability sample demonstrating:
 
 For setup and run instructions, refer to the [Go Library from Node.js README](/go-node-ffi-example/README.md).
 
+### 16. [Polyglot IPC Services](/ipc-polyglot-example/README.md)
+
+A multi-process example demonstrating three long-running transformation services:
+
+- String transformation services written in Go, C, and Node.js.
+- Unix domain socket IPC between independent service processes.
+- A Node.js HTTP orchestrator that supervises the services and routes each request through trim, uppercase, and lowercase operations.
+
+For setup and run instructions, refer to the [Polyglot IPC Services README](/ipc-polyglot-example/README.md).
+
 ## Ports Reference
 
 1. `60001` : [V8 + Go Integration Example](/v8-go-integration-example/README.md)
@@ -202,6 +212,7 @@ For setup and run instructions, refer to the [Go Library from Node.js README](/g
 17. `60015` : [Docker Sidecar Example (Nginx Ingress)](/docker-sidecar-example/README.md)
 18. `60016` : [Docker Sidecar Example (Prometheus UI)](/docker-sidecar-example/README.md)
 19. `60017` : [Docker Sidecar Example (Grafana Dashboard)](/docker-sidecar-example/README.md)
+20. `60018` : [Polyglot IPC Services](/ipc-polyglot-example/README.md)
 
 
 ## Docker Deployment

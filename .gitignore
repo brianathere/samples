@@ -49,6 +49,7 @@ __pycache__/
 /server
 /grpc-go-example/server
 /go-node-ffi-example/build/
+/ipc-polyglot-example/run/
 
 # ── Rust / Cargo ─────────────────────────────────────────────
 target/

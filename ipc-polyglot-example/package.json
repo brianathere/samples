@@ -1,0 +1,10 @@
+{
+  "name": "ipc-polyglot-example",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p bin && go build -o bin/uppercase.exe ./services/go && cc -O2 -Wall -Wextra -o bin/lowercase.exe services/c/main.c",
+    "start": "npm run build && node orchestrator/index.js",
+    "test": "npm run build && node test/integration.js"
+  }
+}
