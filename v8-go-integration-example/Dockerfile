@@ -14,7 +14,7 @@ COPY . .
 
 # Build the Go app with CGO enabled (v8go requires CGO)
 ENV CGO_ENABLED=1
-RUN go build -o server ./src/server/main.go
+RUN go build -o server.exe ./src/server/main.go
 
 # Run stage
 FROM debian:bookworm-slim
@@ -24,7 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 WORKDIR /app
 
 # Copy the compiled server binary
-COPY --from=builder /app/server .
+COPY --from=builder /app/server.exe .
 
 # Copy the static web client directory
 COPY --from=builder /app/src/client ./src/client
@@ -33,4 +33,4 @@ COPY --from=builder /app/src/client ./src/client
 EXPOSE 60001
 
 # Run the server
-CMD ["./server"]
+CMD ["./server.exe"]

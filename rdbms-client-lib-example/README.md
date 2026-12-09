@@ -143,7 +143,7 @@ cd rdbms-example
 go run ./cmd/server --addr :9090 --data ./data
 
 # Or build a binary
-go build -o toydb-server ./cmd/server
+go build -o toydb-server.exe ./cmd/server
 ./toydb-server --addr :9090 --data ./data
 ```
 

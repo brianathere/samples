@@ -6,7 +6,7 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN go build -o server ./cmd/server/main.go
+RUN go build -o server.exe ./cmd/server/main.go
 
 # ── Runtime stage ─────────────────────────────────────────────
 FROM debian:bookworm-slim
@@ -15,9 +15,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 
 WORKDIR /app
 
-COPY --from=builder /app/server .
+COPY --from=builder /app/server.exe .
 COPY --from=builder /app/client ./client
 
 EXPOSE 60009
 
-CMD ["./server"]
+CMD ["./server.exe"]

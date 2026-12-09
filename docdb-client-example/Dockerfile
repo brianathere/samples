@@ -10,12 +10,12 @@ COPY docdb-client-example /app/docdb-client-example
 
 WORKDIR /app/docdb-client-example
 RUN go mod download
-RUN CGO_ENABLED=0 GOOS=linux go build -o docdb-client ./cmd/client
+RUN CGO_ENABLED=0 GOOS=linux go build -o docdb-client.exe ./cmd/client
 
 # Stage 2: Runtime image
 FROM alpine:latest
 WORKDIR /app
-COPY --from=builder /app/docdb-client-example/docdb-client .
+COPY --from=builder /app/docdb-client-example/docdb-client.exe .
 COPY --from=builder /app/docdb-client-example/static ./static
 EXPOSE 8080
-CMD ["./docdb-client", "--port", "8080", "--db", "http://docdb-server:60013"]
+CMD ["./docdb-client.exe", "--port", "8080", "--db", "http://docdb-server:60013"]

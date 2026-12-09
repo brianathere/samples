@@ -10,12 +10,12 @@ COPY docdb-example /app/docdb-example
 
 WORKDIR /app/docdb-example
 RUN go mod download
-RUN CGO_ENABLED=0 GOOS=linux go build -o docdb-server ./cmd/server
+RUN CGO_ENABLED=0 GOOS=linux go build -o docdb-server.exe ./cmd/server
 
 # Stage 2: Runtime
 FROM alpine:latest
 WORKDIR /app
-COPY --from=builder /app/docdb-example/docdb-server .
+COPY --from=builder /app/docdb-example/docdb-server.exe .
 EXPOSE 60013
 VOLUME ["/app/data"]
-CMD ["./docdb-server", "--addr", "0.0.0.0:60013", "--data", "/app/data"]
+CMD ["./docdb-server.exe", "--addr", "0.0.0.0:60013", "--data", "/app/data"]

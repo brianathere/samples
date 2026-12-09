@@ -10,12 +10,12 @@ COPY rdbms-client-example /app/rdbms-client-example
 
 WORKDIR /app/rdbms-client-example
 RUN go mod download
-RUN CGO_ENABLED=0 GOOS=linux go build -o toydb-client ./cmd/client
+RUN CGO_ENABLED=0 GOOS=linux go build -o toydb-client.exe ./cmd/client
 
 # Stage 2: Runtime image
 FROM alpine:latest
 WORKDIR /app
-COPY --from=builder /app/rdbms-client-example/toydb-client .
+COPY --from=builder /app/rdbms-client-example/toydb-client.exe .
 COPY --from=builder /app/rdbms-client-example/static ./static
 EXPOSE 8080
-CMD ["./toydb-client", "--port", "8080", "--db", "http://toydb-server:9090"]
+CMD ["./toydb-client.exe", "--port", "8080", "--db", "http://toydb-server:9090"]

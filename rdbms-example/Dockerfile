@@ -10,12 +10,12 @@ COPY rdbms-example /app/rdbms-example
 
 WORKDIR /app/rdbms-example
 RUN go mod download
-RUN CGO_ENABLED=0 GOOS=linux go build -o toydb-server ./cmd/server
+RUN CGO_ENABLED=0 GOOS=linux go build -o toydb-server.exe ./cmd/server
 
 # Stage 2: Runtime
 FROM alpine:latest
 WORKDIR /app
-COPY --from=builder /app/rdbms-example/toydb-server .
+COPY --from=builder /app/rdbms-example/toydb-server.exe .
 EXPOSE 9090
 VOLUME ["/app/data"]
-CMD ["./toydb-server", "--addr", "0.0.0.0:9090", "--data", "/app/data"]
+CMD ["./toydb-server.exe", "--addr", "0.0.0.0:9090", "--data", "/app/data"]
