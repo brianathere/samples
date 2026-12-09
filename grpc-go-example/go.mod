@@ -3,9 +3,9 @@ module grpc-go-example
 go 1.26.1
 
 require (
-	connectrpc.com/connect v1.18.1
-	golang.org/x/net v0.40.0
-	google.golang.org/protobuf v1.36.6
+	connectrpc.com/connect v1.21.1
+	golang.org/x/net v0.64.0
+	google.golang.org/protobuf v1.36.12
 )
 
-require golang.org/x/text v0.25.0 // indirect
+require golang.org/x/text v0.45.0 // indirect
